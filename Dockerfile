@@ -1,8 +1,5 @@
 FROM quay.io/keycloak/keycloak:26.8.2-3 AS build
 
-ARG RELEASE=26.8.2
-ARG GITHUB_TOKEN
-
 ENV KC_HEALTH_ENABLED=true
 ENV KC_FEATURES=token-exchange,admin-fine-grained-authz:v1
 ENV KC_DB=mariadb
@@ -11,7 +8,7 @@ ENV KC_HTTP_RELATIVE_PATH=/auth
 ENV KC_PROXY=edge
 
 # Install custom providers
-ADD --chown=keycloak https://_:${GITHUB_TOKEN}@maven.pkg.github.com/ChameleonCloud/keycloak-chameleon/org/chameleoncloud/keycloak-chameleon/${RELEASE}/keycloak-chameleon-${RELEASE}-jar-with-dependencies.jar /opt/keycloak/providers
+COPY --chown=keycloak ./target/keycloak-chameleon-jar-with-dependencies.jar /opt/keycloak/providers/
 # Install MariaDB driver
 ADD --chown=keycloak https://dlm.mariadb.com/2531428/Connectors/java/connector-java-3.0.8/mariadb-java-client-3.0.8.jar /usr/share/java
 # Install JDBC drivers
