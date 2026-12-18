@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:26.8.2-3 AS build
+FROM quay.io/keycloak/keycloak:26.8.3-0 AS build
 
 ENV KC_HEALTH_ENABLED=true
 ENV KC_FEATURES=token-exchange,admin-fine-grained-authz:v1
@@ -21,7 +21,7 @@ RUN /opt/keycloak/bin/kc.sh build \
     # This should eventually be removed, but only after all clients have been migrated
     --spi-login-protocol-openid-connect-legacy-logout-redirect-uri=true
 
-FROM quay.io/keycloak/keycloak:26.8.2-3 AS release
+FROM quay.io/keycloak/keycloak:26.8.3-0 AS release
 
 COPY --from=build /opt/keycloak/ /opt/keycloak/
 WORKDIR /opt/keycloak
