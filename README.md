@@ -11,8 +11,6 @@ This single artifact contains a few extensions to Keycloak:
 * A Keycloak theme that adds Chameleon branding and hides
   the username/password login flow. The theme also contains the terms and
   conditions for use of the Chameleon platform.
-* A required action that requires a user to update their profile
-  and set required fields that are non-standard.
 
 ## Build
 
