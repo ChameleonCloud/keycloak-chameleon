@@ -62,7 +62,7 @@ public class ChameleonProjectMapper extends AbstractOIDCProtocolMapper
         CONFIG_PROPERTIES.add(property);
 
         // Allow user to include in id_token/access_token/user_info
-        OIDCAttributeMapperHelper.addIncludeInTokensConfig(CONFIG_PROPERTIES, FederatedIdentitiesMapper.class);
+        OIDCAttributeMapperHelper.addIncludeInTokensConfig(CONFIG_PROPERTIES, ChameleonProjectMapper.class);
     }
 
     @Override
